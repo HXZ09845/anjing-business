@@ -429,7 +429,7 @@ artworkViewer.addEventListener('click',event=>{if(event.target===artworkViewer)a
 const features = [
   [['求职规划','#665647','#eee8dc'],['定制成长','#665647','#eee8dc'],['全程陪跑','#665647','#eee8dc']],
   [['项目咨询','#665647','#eee8dc'],['方案交付','#665647','#eee8dc']],
-  [['定制化 WeChat Bot','#665647','#eee8dc']],
+  [['定制化 WeChat Bot','#665647','#eee8dc'],['内容创作','#665647','#eee8dc']],
   [['自我介绍','#776b5e','#e1cfbd'],['团队介绍','#776b5e','#e1cfbd'],['开源作品','#776b5e','#e1cfbd'],['Happy Journey','#776b5e','#e1cfbd']]
 ];
 const profileEntries = [
@@ -448,7 +448,8 @@ const projectServices = [
   {title:'方案交付',image:'assets/cooperation/delivery-v1.webp',alt:'方案交付：围绕约定范围，推进方案设计、原型验证、Agent 与 RAG 开发、系统接入、评测验收及交付文档。'}
 ];
 const customServices = [
-  {title:'定制化 WeChat Bot',image:'assets/custom/wechat-bot-v2.webp',alt:'定制化 WeChat Bot：基于 WeChat Persona 桌面自动化方案，按群聊场景配置回复人设、参与规则、上下文记忆和群报；支持群聊互动、本地记忆、群报话题与参与控制。'}
+  {title:'定制化 WeChat Bot',image:'assets/custom/wechat-bot-v2.webp',alt:'定制化 WeChat Bot：基于 WeChat Persona 桌面自动化方案，按群聊场景配置回复人设、参与规则、上下文记忆和群报；支持群聊互动、本地记忆、群报话题与参与控制。'},
+  {title:'内容创作',image:'assets/custom/content-creation-v1.webp',alt:'内容创作：围绕抖音、微信公众号、小红书，提供选题策划、图文与视频内容制作，并按平台适配表达和版式。'}
 ];
 const serviceGroups=[careerServices,projectServices,customServices];
 const mobileCardHint=document.querySelector('.mobile-card-hint');
@@ -1025,6 +1026,45 @@ const detailPages={
         "https://happy-journey.anjing.cc/"
       ]
     ]
+  },
+  "2-1": {
+    "title": "内容创作",
+    "category": "定制服务 · 抖音 / 微信公众号 / 小红书",
+    "hook": "把你的主题，做成适合平台的图文与视频。",
+    "intro": "有专业经验、产品或想分享的故事，却卡在怎么讲、怎么呈现？从内容策划到图文与视频制作，一起把素材变成作品。",
+    "bring": "想表达的主题、面向的人群，以及已有文字、图片或视频素材。",
+    "work": [
+      [
+        "选题策划",
+        "梳理主题与受众，确定切入点、内容结构和表达风格。"
+      ],
+      [
+        "内容制作",
+        "根据需要制作文案、配图与排版，或视频脚本、剪辑与字幕。"
+      ],
+      [
+        "平台适配",
+        "结合抖音、微信公众号、小红书的呈现方式，调整标题、封面、版式与画面。"
+      ]
+    ],
+    "delivery": "一份可以直接使用的内容作品",
+    "results": [
+      [
+        "内容方案",
+        "明确讲给谁、讲什么，以及图文或视频的呈现方式。"
+      ],
+      [
+        "图文或视频成品",
+        "按确认范围交付文案、配图与排版，或完成的视频文件。"
+      ],
+      [
+        "平台使用素材",
+        "整理对应的标题、封面、配文等，方便你在目标平台发布。"
+      ]
+    ],
+    "note": "主题、篇数、视频时长与修改范围，沟通后确定。",
+    "cta": "聊聊我想做的内容",
+    "prompt": "发来主题、目标平台和参考风格，有现成素材也可以一起发。"
   }
 };
 const detailSection=document.querySelector('.service-details');
