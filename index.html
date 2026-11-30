@@ -299,6 +299,9 @@ body { margin:0; color:#282a25; background:#edeae2; font-family:"Helvetica Neue"
 </main>
 <section class="service-details" id="service-details" aria-label="服务详情" tabindex="-1" hidden>
   <article class="detail-paper" aria-label="详情内容">
+    <button type="button" class="detail-nav detail-prev" aria-label="上一张详情" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></button>
+    <button type="button" class="detail-nav detail-next" aria-label="下一张详情" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></span></button>
+    <p class="detail-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="service-story">
       <header class="story-header"><p class="story-category"></p><h1 class="story-title"></h1><p class="story-hook"></p><p class="story-intro"></p></header>
       <div class="story-body">
@@ -1101,19 +1104,84 @@ function fillServiceDetail(key) {
   detailSection.querySelector('.service-story').scrollTop=0;
 }
 
-function openServiceDetail(selection,index,origin) {
-  cancelPreviewClose();
-  pinnedProduct=selection;
-  document.querySelectorAll('.feature[aria-controls="service-details"]').forEach(e=>e.setAttribute('aria-expanded',String(e===origin)));
+let currentDetail=null;
+const detailPaper=detailSection.querySelector('.detail-paper');
+const detailStory=detailSection.querySelector('.service-story');
+const detailPrev=detailSection.querySelector('.detail-prev');
+const detailNext=detailSection.querySelector('.detail-next');
+function hasAdjacentDetail(direction) {
+  if(!currentDetail)return false;
+  const [selection,index]=currentDetail;
+  return !!detailPages[selection+'-'+(index+direction)];
+}
+function selectServiceDetail(selection,index) {
+  currentDetail=[selection,index];
   const title=features[selection][index][0];
+  const origin=[...document.querySelectorAll('.feature[aria-controls="service-details"]')].find(e=>e.getAttribute('aria-label')===title);
+  document.querySelectorAll('.feature[aria-controls="service-details"]').forEach(e=>e.setAttribute('aria-expanded',String(e===origin)));
   detailSection.setAttribute('aria-label',title+'详情');
   detailSection.dataset.service=selection+'-'+index;
   fillServiceDetail(selection+'-'+index);
   detailSection.querySelector('.plan-contact-status').textContent='';
+  for(const [button,direction] of [[detailPrev,-1],[detailNext,1]]) {
+    const available=hasAdjacentDetail(direction);
+    button.hidden=!available;
+    if(available) {
+      const label=(direction<0?'上一张：':'下一张：')+features[selection][index+direction][0];
+      button.setAttribute('aria-label',label);button.title=label;
+    } else if(document.activeElement===button)detailSection.focus({preventScroll:true});
+  }
+  detailSection.querySelector('.detail-announcement').textContent=title+'，第 '+(index+1)+' 张，共 '+features[selection].length+' 张';
+}
+function openServiceDetail(selection,index,origin) {
+  cancelPreviewClose();
+  pinnedProduct=selection;
+  selectServiceDetail(selection,index);
   detailSection.hidden=false;
   detailSection.focus({preventScroll:true});
   detailSection.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
 }
+function moveServiceDetail(direction) {
+  if(!hasAdjacentDetail(direction))return;
+  detailStory.getAnimations().forEach(a=>a.cancel());
+  const [selection,index]=currentDetail;
+  selectServiceDetail(selection,index+direction);
+  if(!reduced.matches)detailStory.animate([
+    {opacity:.25,transform:'translateX('+(direction*18)+'px)'},
+    {opacity:1,transform:'translateX(0)'}
+  ],{duration:260,easing:'cubic-bezier(.22,.7,.3,1)'});
+}
+detailPrev.onclick=()=>moveServiceDetail(-1);
+detailNext.onclick=()=>moveServiceDetail(1);
+detailSection.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest('input,textarea,select,[contenteditable]'))return;
+  const direction=event.key==='ArrowLeft'?-1:event.key==='ArrowRight'?1:0;
+  if(direction&&hasAdjacentDetail(direction)) {event.preventDefault();moveServiceDetail(direction);}
+});
+let detailSwipe=null;
+detailStory.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'||!event.isPrimary||event.target.closest('a,button,input,textarea,select,[contenteditable]'))return;
+  detailSwipe={id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+detailStory.addEventListener('pointercancel',()=>{detailSwipe=null;});
+detailStory.addEventListener('pointerup',event=>{
+  const start=detailSwipe;detailSwipe=null;
+  if(!start||start.id!==event.pointerId)return;
+  const dx=event.clientX-start.x,dy=event.clientY-start.y;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4)moveServiceDetail(dx<0?1:-1);
+});
+let detailWheel=0,detailWheelAt=0,detailWheelLockedUntil=0;
+detailPaper.addEventListener('wheel',event=>{
+  if(event.ctrlKey||Math.abs(event.deltaX)<4||Math.abs(event.deltaX)<=Math.abs(event.deltaY)*1.4)return;
+  const direction=event.deltaX>0?1:-1;
+  if(!hasAdjacentDetail(direction))return;
+  event.preventDefault();
+  const now=performance.now();
+  if(now<detailWheelLockedUntil)return;
+  if(now-detailWheelAt>220||Math.sign(detailWheel)!==direction)detailWheel=0;
+  detailWheel+=event.deltaX*(event.deltaMode===1?16:1);detailWheelAt=now;
+  if(Math.abs(detailWheel)>80) {moveServiceDetail(direction);detailWheel=0;detailWheelLockedUntil=now+650;}
+},{passive:false});
 document.querySelector('.plan-contact').onclick=async()=>{
   const status=document.querySelector('.plan-contact-status');
   try {
