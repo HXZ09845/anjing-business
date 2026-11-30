@@ -1,0 +1,12 @@
+# 定制服务新卡面提示词
+
+使用内置 imagegen，参考内容创作卡面，分别生成两张完整卡片。原图位于 `assets/custom/source/<key>.png`，网页图位于 `assets/custom/<key>.webp`，1200 × 960。
+
+## cross-border-v1
+
+Use case: infographic-diagram. Generate ONE new complete flat rectangular service card artwork, 5:4 landscape, matching the reference's warm pale ivory cotton paper, large centered dark-brown natural Chinese brush title, thin horizontal separators below the title and above the footer, and coherent colored-pencil/crayon infographic with soft sage, ochre, blue and peach accents. Reference is STYLE ONLY. Entire card shares one paper background. No perspective, outside shadow, outer border, inset photo panel, watermark, tiny footnotes or fake logos. Large readable labels and generous spacing. Title exactly '跨境电商落地'. Middle illustration: a product box on the left connects to a small online storefront in the center and a globe/shipping route on the right. Integrate four concise capability motifs naturally around that route: storefront checklist labelled '开店准备'; clipboard and gears labelled '运营搭建'; document with magnifying glass labelled '风险梳理'; two simple friendly collaborating people labelled '资源对接'. Restrained hand-drawn arrows connect the process. No claims of guaranteed legal safety, legal certification, profit, or global coverage. Bottom sentence exactly '从开店准备到运营协作，陪你把业务跑起来'.
+
+## enterprise-ai-v1
+
+Use case: infographic-diagram. Generate ONE new complete flat rectangular service card artwork, 5:4 landscape, matching the reference's warm pale ivory cotton paper, large centered dark-brown natural Chinese brush title, thin horizontal separators below the title and above the footer, and coherent colored-pencil/crayon infographic with soft sage, ochre, blue and peach accents. Reference is STYLE ONLY. Entire card shares one paper background. No perspective, outside shadow, outer border, inset photo panel, watermark, tiny footnotes or fake logos. Large readable labels and generous spacing. Title exactly '企业 AI 基建'. Middle illustration: three small model nodes on the left converge through a central clearly drawn gateway, then fan out to a company chat interface, knowledge notebook, and tool workspace on the right; little server infrastructure below. Integrate four readable labels exactly '模型中转', '模型网关', '企业工具', '权限与用量', each beside relevant small diagram elements. Include subtle key, control sliders and usage meter motifs, not brand logos or security guarantees. Bottom sentence exactly '把模型接入、企业工具与运行管理搭起来'.
+
