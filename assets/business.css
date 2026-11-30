@@ -281,7 +281,7 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 
 /* Team members fill each row left to right on the paper. */
 .story-body[hidden],.team-roster[hidden] {display:none}
-.team-view .story-hook,.team-view .story-intro {display:none}
+.team-view .story-category,.team-view .story-hook,.team-view .story-intro {display:none}
 .team-view {gap:16px}
 .team-roster {list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-content:start}
 .team-member {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:22px 0;border-top:1px solid #b7a78755}
