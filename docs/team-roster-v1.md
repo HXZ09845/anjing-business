@@ -54,6 +54,10 @@ HR 与业务伙伴（BP）专家
 
 ## 08 cielo
 
-简介待补充
+Agent 与企业级编排架构专家
+
+专注企业级 Agent 编排与系统架构
 
 柒柒与 phoenix 使用女性示意头像，其余六位使用男性示意头像。原图和生成提示词留存在 assets/team/source 与 docs/team-avatar-prompts-v2.md。
+
+页面不再显示成员编号，仅保留头像、姓名、领域与一句简介
