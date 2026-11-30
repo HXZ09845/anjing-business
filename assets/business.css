@@ -399,3 +399,54 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .matrix-view .story-hook {margin:8px 0 6px}
  .matrix-view .story-footer {padding-top:6px}
 }
+
+/* Each task is paired with the tangible result directly below it. */
+.detail-board[hidden] {display:none}
+.board-view .story-category {display:none}
+.board-view .story-header {max-width:880px;margin-inline:auto}
+.board-view .story-hook {font-size:clamp(20px,2vw,26px);margin:12px 0 8px;text-wrap:balance}
+.board-view .story-intro {max-width:820px}
+.detail-board {flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.board-audience {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:#8c7b60}
+.board-audience span {border-bottom:1px solid #b7a78777;padding-bottom:5px}
+.board-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.board-cell {border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-direction:column}
+.board-cell>h2 {font-size:24px;font-weight:400;color:var(--ink);margin:0 0 10px;line-height:1.4}
+.board-cell p {font-size:16px;line-height:1.75;color:#746959;margin:0;text-wrap:pretty}
+.board-cell>p {min-height:5.25em}
+.board-output {margin-top:18px;padding:14px 0 0;border-top:1px dashed #b7a78766;flex:1}
+.board-output h3 {font-size:18px;font-weight:400;margin:0 0 6px;color:var(--ink)}
+.board-output p {font-size:15px;line-height:1.7}
+.board-outcome {font-size:21px;color:#655e4b;line-height:1.5;text-align:center;margin:0;text-wrap:balance}
+.board-view .story-footer {border-top:1px solid #b7a78766;padding-top:14px}
+.board-view .story-note {font-size:14px;line-height:1.6}
+.board-view .story-prompt {font-size:14px;line-height:1.6}
+.board-view .story-links {flex-wrap:wrap}
+@media(max-height:740px) and (min-width:601px) {
+ .board-view {padding-block:18px;gap:12px}
+ .board-view .story-hook {margin:8px 0 6px;font-size:22px}
+ .detail-board {gap:16px}
+ .board-grid {gap:24px}
+ .board-cell {padding-top:10px}
+ .board-cell>h2 {font-size:22px;margin-bottom:7px}
+ .board-output {margin-top:12px;padding-top:10px}
+ .board-outcome {font-size:19px}
+ .board-view .story-footer {padding-top:10px}
+}
+@media(max-width:900px) and (min-width:601px) {
+ .board-grid {gap:20px}
+ .board-cell>h2 {font-size:21px}
+ .board-view .story-footer {grid-template-columns:1fr}
+}
+@media(max-width:600px) {
+ .detail-board {gap:22px;flex:none}
+ .board-audience {justify-content:flex-start;gap:8px 14px;font-size:14px}
+ .board-grid {grid-template-columns:1fr;gap:26px}
+ .board-cell>p {min-height:0}
+ .board-cell>h2 {font-size:23px}
+ .board-output {margin-top:14px;padding-top:12px}
+ .board-outcome {font-size:21px}
+ .board-view .story-header {text-align:left}
+ .board-view .story-footer {display:flex;flex-direction:column;align-items:stretch;gap:16px}
+ .board-view .story-actions {align-items:flex-start}
+}
