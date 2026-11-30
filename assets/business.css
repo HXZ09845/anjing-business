@@ -316,3 +316,86 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .service-details:is([data-service="2-2"],[data-service="2-3"]) .service-story {gap:16px;padding-block:22px}
  .service-details:is([data-service="2-2"],[data-service="2-3"]) .story-body {padding-block:18px}
 }
+
+/* Shared, named colors connect team expertise with delivery scenarios. */
+.tone-agent {--ink:#416f96;--wash:#dbe9f0}
+.tone-infra {--ink:#606b85;--wash:#e2e5ee}
+.tone-data {--ink:#39796e;--wash:#deece5}
+.tone-knowledge {--ink:#836b98;--wash:#eae1ee}
+.tone-commerce {--ink:#9b7239;--wash:#f1e6cf}
+.tone-law {--ink:#9d6352;--wash:#f0e0d7}
+.tone-creation {--ink:#a26a7b;--wash:#f0e1e7}
+.tone-people {--ink:#727d42;--wash:#e8ead7}
+.capability-overview[hidden],.project-matrix[hidden] {display:none}
+.capability-overview {flex:none}
+.matrix-caption {margin:0 0 12px;text-align:center;font-size:17px;color:#7c7060}
+.capability-map {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px}
+.capability-cell {border-left:3px solid var(--ink);padding:2px 0 2px 10px}
+.capability-cell strong {display:block;font-size:17px;font-weight:400;color:var(--ink);line-height:1.4}
+.capability-cell>span {font-size:14px;color:#7c7060;line-height:1.5}
+.team-view {gap:18px}
+.team-view .team-roster {flex:none;column-gap:36px}
+.team-view .team-member {padding:12px 0;gap:14px}
+.team-view .team-member h2 {font-size:22px;margin-bottom:5px}
+.team-tags,.project-tags {display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.skill-tag {display:inline-block;font-size:14px;line-height:1.45;color:var(--ink);background:color-mix(in srgb,var(--wash) 65%,transparent);padding:1px 6px;border-radius:3px;white-space:nowrap;font-weight:400}
+.team-view .team-member p {margin-top:7px;font-size:14px;line-height:1.65;min-height:3.3em}
+.project-matrix {flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.project-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+.project-cell {border-top:2px solid var(--ink);padding-top:13px}
+.project-cell h2 {font-size:22px;font-weight:400;color:var(--ink);margin:0 0 9px;line-height:1.4}
+.project-cell p {font-size:16px;color:#7c7060;line-height:1.65;margin:0 0 12px;min-height:3.3em;text-wrap:pretty}
+.delivery-path {display:flex;justify-content:space-between;gap:12px;padding:14px 0 0;border-top:1px solid #b7a78766;color:#6e6655;font-size:17px}
+.delivery-path span {flex:1;text-align:center}
+.delivery-path span+span {border-left:1px solid #b7a78766}
+.matrix-footnote {text-align:center;color:#8c7b60;font-size:14px;margin:0}
+.matrix-view .story-category {display:none}
+.matrix-view .story-intro {max-width:840px}
+.matrix-view .story-hook {font-size:23px}
+.matrix-view .story-footer {border-top:1px solid #b7a78766;padding-top:12px}
+@media(max-width:900px) and (min-width:601px) {
+ .project-grid {gap:16px}
+ .project-cell h2 {font-size:19px}
+ .project-cell p {min-height:4.95em}
+ .team-view .team-roster {column-gap:22px}
+}
+@media(max-width:600px) {
+ .capability-map {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+ .matrix-caption {font-size:16px}
+ .capability-cell strong {font-size:16px}
+ .capability-cell>span {font-size:14px}
+ .team-view .team-member {grid-template-columns:48px minmax(0,1fr);padding:15px 0;gap:12px}
+ .team-view .team-member p {min-height:0}
+ .project-grid {grid-template-columns:1fr;gap:22px}
+ .project-cell p {min-height:0}
+ .project-cell h2 {font-size:22px}
+ .delivery-path {flex-wrap:wrap;gap:10px;font-size:15px}
+ .delivery-path span {flex:1 0 25%}
+ .delivery-path span+span {border-left:0}
+ .matrix-view .story-hook {font-size:21px}
+}
+@media(min-width:601px) {
+ .team-member-copy {display:flex;flex-wrap:wrap;align-content:start;align-items:center;gap:0 10px}
+ .team-view .team-member h2 {margin:0;flex:none;font-size:21px}
+ .team-view .team-member p {flex-basis:100%;min-height:0;margin-top:8px}
+ .team-view .team-member {padding:13px 0}
+ .team-view .capability-cell>span {font-size:14px}
+}
+@media(max-height:740px) and (min-width:601px) {
+ .team-view {padding-block:18px;gap:12px}
+ .team-view .capability-cell>span {display:none}
+ .team-view .capability-map {row-gap:10px}
+ .team-view .team-member {padding:10px 0}
+}
+.matrix-view .story-footer>div:first-child {display:none}
+.matrix-view .story-footer {display:flex;justify-content:flex-end}
+@media(max-height:740px) and (min-width:601px) {
+ .matrix-view {padding-block:18px;gap:12px}
+ .matrix-view .project-matrix {gap:12px}
+ .matrix-view .project-grid {gap:16px 22px}
+ .matrix-view .project-cell {padding-top:9px}
+ .matrix-view .project-cell h2 {font-size:20px;margin-bottom:6px}
+ .matrix-view .project-cell p {margin-bottom:8px}
+ .matrix-view .story-hook {margin:8px 0 6px}
+ .matrix-view .story-footer {padding-top:6px}
+}
