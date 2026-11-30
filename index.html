@@ -308,6 +308,14 @@ body { margin:0; color:#282a25; background:#edeae2; font-family:"Helvetica Neue"
         <section class="story-work" aria-label="实际怎么做"><h2>我们一起做什么</h2><ol class="story-steps"></ol><p class="story-bring"></p></section>
         <section class="story-delivery" aria-label="交付内容"><span class="story-margin-note">合作之后，留下什么</span><h2 class="story-delivery-title"></h2><dl class="story-results"></dl></section>
       </div>
+      <ol class="team-roster" aria-label="团队成员" hidden>
+        <li class="team-member"><img class="team-avatar" src="assets/team/avatar-placeholder.svg" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>全栈 · AI 工程化</h2><p>8 年全栈开发与 AI 工程化经验，专注 Agent 系统架构与产品化交付。覆盖模型部署、推理优化，以及工具编排、人工审批与故障恢复。负责过千万级用户、亿级流量业务，具备从 0 到 1 推进研发、交付与用户增长的经验。</p></div><span class="team-slot" aria-hidden="true">01</span></li>
+        <li class="team-member"><img class="team-avatar" src="assets/team/avatar-placeholder.svg" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>繁凡</h2><p>金融、法律、知识图谱专家。</p></div><span class="team-slot" aria-hidden="true">02</span></li>
+        <li class="team-member is-placeholder"><img class="team-avatar" src="assets/team/avatar-placeholder.svg" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>待补充</h2></div><span class="team-slot" aria-hidden="true">03</span></li>
+        <li class="team-member is-placeholder"><img class="team-avatar" src="assets/team/avatar-placeholder.svg" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>待补充</h2></div><span class="team-slot" aria-hidden="true">04</span></li>
+        <li class="team-member is-placeholder"><img class="team-avatar" src="assets/team/avatar-placeholder.svg" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>待补充</h2></div><span class="team-slot" aria-hidden="true">05</span></li>
+        <li class="team-member is-placeholder"><img class="team-avatar" src="assets/team/avatar-placeholder.svg" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>待补充</h2></div><span class="team-slot" aria-hidden="true">06</span></li>
+      </ol>
       <footer class="story-footer"><div><p class="story-note"></p><p class="story-prompt"></p></div><div class="story-actions"><nav class="story-links" aria-label="相关网站"></nav><button type="button" class="plan-contact"></button></div><p class="plan-contact-status" role="status" aria-live="polite"></p></footer>
     </div>
   </article>
@@ -843,42 +851,16 @@ const detailPages={
   },
   "3-1": {
     "title": "团队介绍",
-    "category": "安静 · 一起把事情做好",
-    "hook": "一个需求，往往需要不止一种视角。",
-    "intro": "工程、算法、HR 与业务专家一起参与。围绕具体问题协作，把技术实现、岗位理解与业务使用连起来。",
-    "bring": "你的目标、当前问题和已有材料。",
-    "work": [
-      [
-        "工程视角",
-        "关注实现、集成、运行与交接，让方案能够落地。"
-      ],
-      [
-        "算法视角",
-        "关注模型选择、数据与评测，让效果有依据。"
-      ],
-      [
-        "业务与招聘视角",
-        "关注使用场景、岗位要求与表达，让成果对得上实际需求。"
-      ]
-    ],
-    "delivery": "具体合作，按问题组织",
-    "results": [
-      [
-        "明确目标",
-        "先判断要解决什么，以及需要哪些专业视角。"
-      ],
-      [
-        "明确分工",
-        "根据需求确认参与角色、职责和沟通方式。"
-      ],
-      [
-        "明确交付",
-        "把范围、过程和验收说清楚，再开始协作。"
-      ]
-    ],
-    "note": "具体成员与参与方式，在沟通需求后确认。",
+    "category": "安静 · 我们的团队",
+    "hook": "",
+    "intro": "",
+    "bring": "",
+    "work": [],
+    "delivery": "",
+    "results": [],
+    "note": "",
     "cta": "聊聊合作需求",
-    "prompt": "发来你希望解决的问题、已有条件和预期目标。",
+    "prompt": "",
     "workTitle": "协作的几个视角",
     "resultLabel": "如何一起合作"
   },
@@ -1076,6 +1058,10 @@ function fillServiceDetail(key) {
   const page=detailPages[key];
   if(!page)return;
   const put=(selector,text)=>{detailSection.querySelector(selector).textContent=text;};
+  const teamView=key==='3-1';
+  detailSection.querySelector('.service-story').classList.toggle('team-view',teamView);
+  detailSection.querySelector('.team-roster').hidden=!teamView;
+  detailSection.querySelector('.story-body').hidden=teamView;
   put('.story-category',page.category);put('.story-title',page.title);
   put('.story-hook',page.hook);put('.story-intro',page.intro);
   put('.story-bring',page.bring?'带来这些就可以：'+page.bring:'');
