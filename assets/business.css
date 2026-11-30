@@ -284,17 +284,19 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .team-view .story-category,.team-view .story-hook,.team-view .story-intro {display:none}
 .team-view {gap:16px}
 .team-roster {list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-content:start}
-.team-member {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:22px 0;border-top:1px solid #b7a78755}
-.team-member:last-child {border-bottom:1px solid #b7a78755}
-.team-avatar {display:block;width:64px;height:64px;object-fit:contain}
+.team-member {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:16px;padding:14px 0;border-top:1px solid #b7a78755}
+.team-member:nth-last-child(-n+2) {border-bottom:1px solid #b7a78755}
+.team-avatar {display:block;width:64px;height:64px;margin-top:3px;object-fit:contain;mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent),linear-gradient(to bottom,transparent,#000 8% 92%,transparent);mask-composite:intersect}
 .team-member h2 {font-size:22px;font-weight:400;line-height:1.3;margin:0 0 7px}
-.team-member p {font-size:15px;line-height:1.8;margin:0;color:#7c7060;text-wrap:pretty;max-width:840px}
+.team-member p {font-size:15px;line-height:1.8;min-height:3.6em;margin:0;color:#7c7060;text-wrap:pretty;max-width:840px}
 .team-member.is-placeholder {padding:22px 0;color:#aa9c85}
 .team-member.is-placeholder .team-avatar {width:42px;height:42px;opacity:.4;margin-inline:auto}
 .team-member.is-placeholder h2 {font-size:16px;margin:0}
 .team-view .story-note:empty,.team-view .story-prompt:empty {display:none}
 @media(max-width:600px) {
  .team-roster {grid-template-columns:1fr}
+ .team-member:nth-last-child(2) {border-bottom:0}
+ .team-member p {min-height:0}
  .team-member {grid-template-columns:48px minmax(0,1fr);gap:10px;padding:15px 0;align-items:start}
  .team-avatar {width:48px;height:48px}
  .team-member h2 {font-size:20px;margin-bottom:7px}
