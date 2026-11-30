@@ -20,7 +20,7 @@
 
 专注跨境业务、客户服务与 Agent 应用
 
-## 04 Sxmmer
+## 04 sxmmer
 
 Agent、金融与数据专家
 
@@ -50,7 +50,7 @@ HR 与业务伙伴（BP）专家
 
 成员对外简介末尾统一不加句号
 
-排版调整：桌面从左到右每行两位，顺序为 lucky / 繁凡、claude / Sxmmer、faker / 柒柒、phoenix。手机窄屏维持单列，保留原有字号与阅读空间。
+排版调整：桌面从左到右每行两位，顺序为 lucky / 繁凡、claude / sxmmer、faker / 柒柒、phoenix。手机窄屏维持单列，保留原有字号与阅读空间。
 
 ## 08 cielo
 
