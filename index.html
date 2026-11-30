@@ -341,6 +341,7 @@ let product = null, pinnedProduct = null;
 let previewCloseTimer;
 function cancelPreviewClose() {clearTimeout(previewCloseTimer)}
 function displayProduct(selection) {
+  if(currentDetail&&currentDetail[0]!==selection)closeServiceDetail();
   if(product===selection)return;
   product=selection;
   if(selection!==3)contactBubble.hidden=true;
@@ -1109,6 +1110,21 @@ const detailPaper=detailSection.querySelector('.detail-paper');
 const detailStory=detailSection.querySelector('.service-story');
 const detailPrev=detailSection.querySelector('.detail-prev');
 const detailNext=detailSection.querySelector('.detail-next');
+function closeServiceDetail() {
+  if(detailSection.hidden)return;
+  if(detailSection.contains(document.activeElement))document.activeElement.blur();
+  detailStory.getAnimations().forEach(a=>a.cancel());
+  detailSection.hidden=true;
+  detailSection.removeAttribute('data-service');
+  detailSection.setAttribute('aria-label','服务详情');
+  detailStory.scrollTop=0;
+  currentDetail=null;detailSwipe=null;detailWheel=0;detailWheelLockedUntil=0;
+  detailPrev.hidden=true;detailNext.hidden=true;
+  detailSection.querySelector('.detail-announcement').textContent='';
+  detailSection.querySelector('.plan-contact-status').textContent='';
+  document.querySelectorAll('.feature[aria-controls="service-details"]').forEach(e=>e.setAttribute('aria-expanded','false'));
+  if(window.scrollY>0)stage.scrollIntoView({behavior:'instant',block:'start'});
+}
 function hasAdjacentDetail(direction) {
   if(!currentDetail)return false;
   const [selection,index]=currentDetail;
