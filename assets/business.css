@@ -545,18 +545,11 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .service-details[data-service="0-0"] .story-footer {display:none}
 .detail-board.is-career-plan {flex:1;justify-content:center;gap:0}
 .career-plan-split {
- --split-gap:clamp(28px,3.2vw,48px);
- position:relative;isolation:isolate;
- display:grid;grid-template-columns:52fr 48fr;
+ --split-gap:clamp(18px,2.2vw,30px);
+ position:relative;
+ display:grid;grid-template-columns:53fr 47fr;
  gap:var(--split-gap);align-items:center;
- padding:clamp(18px,2.4vh,26px) clamp(18px,2.2vw,28px) clamp(18px,2.4vh,26px) 0;
-}
-.career-plan-split::before {
- content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;
- left:calc((100% - clamp(18px,2.2vw,28px) - var(--split-gap)) * 0.268);
- background:color-mix(in srgb,#e5e8d4 46%,transparent);
- border:1px solid #727d422e;border-radius:16px;
- pointer-events:none;
+ padding:0;
 }
 .career-trend-panel {
  background:none;border:0;border-radius:0;padding:0;
@@ -585,7 +578,9 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .career-trend-copy {font-size:clamp(14.5px,1.12vw,17px);line-height:1.58;color:#6b6050}
 .career-steps-panel {
  display:flex;flex-direction:column;gap:clamp(16px,2.2vh,22px);min-width:0;
- border-left:0;padding-left:clamp(6px,1vw,14px);
+ background:color-mix(in srgb,#e5e8d4 46%,transparent);
+ border:1px solid #727d422e;border-radius:16px;
+ padding:clamp(20px,2.6vh,30px) clamp(20px,2.4vw,32px);
 }
 .career-panel-kicker {margin:0;font-size:clamp(14px,1.05vw,16px);color:#8c7b60;letter-spacing:.1em}
 .career-timeline {
@@ -625,13 +620,12 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .service-details[data-service="0-0"] .story-title {font-size:34px}
  .service-details[data-service="0-0"] .story-hook {margin:6px 0 4px;font-size:21px}
  .service-details[data-service="0-0"] .story-intro {font-size:14.5px;line-height:1.55}
- .career-plan-split {--split-gap:28px;padding:14px 20px 14px 0}
- .career-plan-split::before {left:calc((100% - 20px - var(--split-gap)) * 0.268)}
+ .career-plan-split {--split-gap:20px;padding:0}
  .career-trend-panel {gap:12px}
  .career-trend-list {padding-top:10px;gap:7px}
  .career-trend-tag {font-size:13.5px;padding:1px 7px}
  .career-trend-copy {font-size:14px;line-height:1.48}
- .career-steps-panel {gap:12px;padding-left:8px}
+ .career-steps-panel {gap:12px;padding:16px 20px}
  .career-timeline {gap:16px}
  .career-step-num {width:34px;height:34px;font-size:14px}
  .career-timeline::before {left:16px}
