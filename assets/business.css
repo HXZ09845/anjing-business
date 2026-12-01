@@ -751,3 +751,13 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .self-art-frame{width:min(100%,calc((92svh - 168px)*2.05))}
  .self-site-links{width:min(100%,clamp(636px,calc(108svh + 36px),996px))}
 }
+
+/* A single sage silhouette joins the diagnosis note to its planning steps. */
+.career-connected-wash {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+@media(min-width:961px) {
+ .career-connected-wash {display:block}
+ .career-connected-wash path {fill:#e5e8d476;stroke:#727d422e;stroke-width:1}
+ .career-trend-panel,.career-steps-panel {position:relative;z-index:1}
+ .career-steps-panel {background:transparent;border-color:transparent}
+ .diagram-service-wash {fill:transparent;stroke:transparent}
+}

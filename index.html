@@ -1247,12 +1247,33 @@ function createCareerTrendDiagram() {
   });
   // Subtle brace under Col 3 & Col 4 + matching sage pill with connector arrow pointing straight into the right service panel
   el('path',{d:'M 288 225 C 288 233, 296 233, 310 233 L 382 233 C 389 233, 392 236, 392 240 C 392 236, 395 233, 402 233 L 486 233 C 500 233, 508 233, 508 225',fill:'none',stroke:'#727d42','stroke-width':1.15,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.5});
-  el('rect',{x:288,y:243,width:206,height:26,rx:13,fill:'#e5e8d4',stroke:'#727d42','stroke-width':.9,'stroke-opacity':.35});
+  el('rect',{class:'diagram-service-wash',x:288,y:243,width:206,height:26,rx:13,fill:'#e5e8d4',stroke:'#727d42','stroke-width':.9,'stroke-opacity':.35});
   el('text',{x:391,y:260.5,'text-anchor':'middle',fill:'#566130',class:'diagram-service-note'},'我们 1 对 1 帮你打通这两环');
-  el('path',{d:'M 494 256 L 516 256 M 511 251.5 L 516.5 256 L 511 260.5',fill:'none',stroke:'#727d42','stroke-width':1.35,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.75});
+  // The green service note flows directly into the roadmap background.
   return svg;
 }
+let careerWashObserver;
+function connectCareerWash(split,diagram,right) {
+  const ns='http://www.w3.org/2000/svg';
+  const wash=document.createElementNS(ns,'svg');
+  wash.classList.add('career-connected-wash');wash.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(ns,'path');wash.append(path);split.prepend(wash);
+  const draw=()=>{
+    const box=split.getBoundingClientRect(), d=diagram.getBoundingClientRect(), r=right.getBoundingClientRect();
+    if(!box.width||!d.width)return;
+    wash.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
+    const scale=d.width/520;
+    const x=d.left-box.left+288*scale, y=d.top-box.top+243*scale, h=26*scale;
+    const left=r.left-box.left, top=r.top-box.top, edge=r.right-box.left, bottom=r.bottom-box.top;
+    const radius=16, cap=h/2, neck=left-14;
+    // One continuous silhouette: the note, a softly opening neck, and the full roadmap.
+    path.setAttribute('d',`M ${left+radius} ${top} H ${edge-radius} Q ${edge} ${top} ${edge} ${top+radius} V ${bottom-radius} Q ${edge} ${bottom} ${edge-radius} ${bottom} H ${left+radius} Q ${left} ${bottom} ${left} ${bottom-radius} V ${y+h+12} Q ${left} ${y+h} ${neck} ${y+h} H ${x+cap} A ${cap} ${cap} 0 0 1 ${x+cap} ${y} H ${neck} Q ${left} ${y} ${left} ${y-12} V ${top+radius} Q ${left} ${top} ${left+radius} ${top} Z`);
+  };
+  careerWashObserver=new ResizeObserver(draw);careerWashObserver.observe(split);careerWashObserver.observe(right);
+  requestAnimationFrame(draw);
+}
 function renderDetailBoard(page,visible) {
+  careerWashObserver?.disconnect();
   const board=detailSection.querySelector('.detail-board');
   board.hidden=!visible;board.replaceChildren();
   board.classList.remove('has-trends','is-career-plan');
@@ -1288,6 +1309,7 @@ function renderDetailBoard(page,visible) {
     right.append(steps);
     split.append(left,right);
     board.append(split);
+    connectCareerWash(split,diagramWrap.querySelector('svg'),right);
     return;
   }
   const audience=document.createElement('div');audience.className='board-audience';
