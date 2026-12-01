@@ -1162,7 +1162,7 @@ const detailSection=document.querySelector('.service-details');
 function createCareerTrendDiagram() {
   const ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 520 264');
+  svg.setAttribute('viewBox','0 0 520 276');
   svg.setAttribute('role','img');
   svg.setAttribute('aria-label','AI 时代招人变化与服务环节示意图：分工变宽使单一岗位名额变少，岗位分流向用 AI 提效与用 AI 做业务，按背景切入具体方向，最后面对面试变深关卡（真会用 AI、懂底层原理、有真实作品）；我们的 1 对 1 规划帮你选准切入方向并跨过面试门槛');
   svg.classList.add('career-trend-svg');
@@ -1186,68 +1186,70 @@ function createCareerTrendDiagram() {
     el('text',{x:cx,y:22,'text-anchor':'middle',fill:ink,class:'diagram-kicker'},label);
   });
   // Curves: Col 1 -> Col 2
-  el('path',{d:'M 94 120 C 109 120, 109 74, 124 74',fill:'none',stroke:'#416f96','stroke-width':1.7,opacity:.72});
-  el('path',{d:'M 94 120 C 109 120, 109 166, 124 166',fill:'none',stroke:'#39796e','stroke-width':1.7,opacity:.72});
-  // Curves: Col 2 -> Col 3 (5 concrete directions + "... more")
-  const pillYs=[48,78,108,138,168];
-  const moreY=198;
-  const fanColors=['#526e80','#416f96','#836b98','#39796e','#9b7239'];
-  el('path',{d:'M 250 74 C 266 74, 266 108, 282 108',fill:'none',stroke:'#836b98','stroke-width':1.15,'stroke-dasharray':'3 3',opacity:.65});
-  el('path',{d:'M 250 166 C 266 166, 266 108, 282 108',fill:'none',stroke:'#836b98','stroke-width':1.15,'stroke-dasharray':'3 3',opacity:.65});
-  el('path',{d:'M 250 74 C 268 74, 268 48, 282 48',fill:'none',stroke:fanColors[0],'stroke-width':1.35,opacity:.7});
-  el('path',{d:'M 250 74 C 268 74, 268 78, 282 78',fill:'none',stroke:fanColors[1],'stroke-width':1.35,opacity:.7});
-  el('path',{d:'M 250 166 C 268 166, 268 138, 282 138',fill:'none',stroke:fanColors[3],'stroke-width':1.35,opacity:.7});
-  el('path',{d:'M 250 166 C 268 166, 268 168, 282 168',fill:'none',stroke:fanColors[4],'stroke-width':1.35,opacity:.7});
-  el('path',{d:'M 250 166 C 268 166, 268 198, 282 198',fill:'none',stroke:'#8c7b60','stroke-width':1.15,'stroke-dasharray':'2.5 2.5',opacity:.45});
-  // Connectors: Col 3 -> Col 4 (every path meets the raised interview bar)
-  pillYs.forEach((y,i)=>{
-    el('line',{x1:378,y1:y,x2:404,y2:y,stroke:fanColors[i],'stroke-width':1.2,'stroke-dasharray':'2 2.5',opacity:.7});
-    el('circle',{cx:406,cy:y,r:2.2,fill:'#9d6352',opacity:.75});
-  });
-  el('line',{x1:378,y1:moreY,x2:404,y2:moreY,stroke:'#8c7b60','stroke-width':1.1,'stroke-dasharray':'2 2.5',opacity:.4});
-  el('circle',{cx:406,cy:moreY,r:1.9,fill:'#9d6352',opacity:.4});
-  // Col 1: old narrow role
-  el('rect',{x:4,y:82,width:90,height:76,rx:10,fill:'#efeae0',stroke:'#b7a787','stroke-width':1.2,'stroke-dasharray':'4 3'});
-  el('text',{x:49,y:108,'text-anchor':'middle',class:'diagram-old-title'},'单一岗位');
-  el('text',{x:49,y:127,'text-anchor':'middle',class:'diagram-sub'},'只做单一环节');
-  el('text',{x:49,y:144,'text-anchor':'middle',class:'diagram-sub'},'名额变少');
-  // Col 2: two main lines
-  el('rect',{x:124,y:42,width:126,height:64,rx:11,fill:'#dbe9f0',stroke:'#416f96','stroke-width':1.35});
-  el('text',{x:187,y:69,'text-anchor':'middle',fill:'#2f5778',class:'diagram-main-title'},'用 AI 提效');
-  el('text',{x:187,y:89,'text-anchor':'middle',fill:'#4e6c82',class:'diagram-sub'},'AI 全栈 · 独立交付');
-  el('rect',{x:124,y:134,width:126,height:64,rx:11,fill:'#deece5',stroke:'#39796e','stroke-width':1.35});
-  el('text',{x:187,y:161,'text-anchor':'middle',fill:'#2a5e55',class:'diagram-main-title'},'用 AI 做业务');
-  el('text',{x:187,y:181,'text-anchor':'middle',fill:'#496d66',class:'diagram-sub'},'AI 应用 · Agent 落地');
-  // Col 3: 5 personalized entry pills + "... more" open-ended pill
-  const pills=[
-    ['工程全栈','#dee8ec','#425d6e'],
-    ['AI 应用','#dbe9f0','#335c7e'],
-    ['AI 产品','#eae1ee','#6e5782'],
-    ['数据问数','#deece5','#2d635a'],
-    ['行业落地','#f1e6cf','#845d28']
+  el('path',{d:'M 94 125 C 109 125, 109 69, 124 69',fill:'none',stroke:'#416f96','stroke-width':1.7,opacity:.72});
+  el('path',{d:'M 94 125 C 109 125, 109 170, 124 170',fill:'none',stroke:'#39796e','stroke-width':1.7,opacity:.72});
+  // Col 3 grouped cleanly under each branch (no cross-links):
+  // Top branch (用 AI 提效) -> 工程全栈 / AI 产品 / ··· 更多岗位
+  // Bottom branch (用 AI 做业务) -> AI 应用 / 数据问数 / 行业落地 / ··· 更多岗位
+  const topPills=[
+    {y:44,label:'工程全栈',bg:'#dee8ec',ink:'#425d6e',more:false},
+    {y:69,label:'AI 产品',bg:'#eae1ee',ink:'#6e5782',more:false},
+    {y:94,label:'··· 更多岗位',bg:'#f4f3eb',ink:'#8c7b60',more:true}
   ];
-  pills.forEach(([label,bg,ink],i)=>{
-    const y=pillYs[i]-12;
-    el('rect',{x:282,y,width:96,height:24,rx:12,fill:bg,stroke:ink,'stroke-width':1,'stroke-opacity':.35});
-    el('circle',{cx:294,cy:pillYs[i],r:2.4,fill:ink});
-    el('text',{x:334,y:pillYs[i]+4.5,'text-anchor':'middle',fill:ink,class:'diagram-pill'},label);
-  });
-  el('rect',{x:282,y:moreY-12,width:96,height:24,rx:12,fill:'#f4f3eb',stroke:'#8c7b60','stroke-width':1,'stroke-dasharray':'3 3','stroke-opacity':.48});
-  el('text',{x:330,y:moreY+4.5,'text-anchor':'middle',fill:'#84755d',class:'diagram-sub'},'··· 更多方向');
+  const botPills=[
+    {y:133,label:'AI 应用',bg:'#dbe9f0',ink:'#335c7e',more:false},
+    {y:158,label:'数据问数',bg:'#deece5',ink:'#2d635a',more:false},
+    {y:183,label:'行业落地',bg:'#f1e6cf',ink:'#845d28',more:false},
+    {y:208,label:'··· 更多岗位',bg:'#f4f3eb',ink:'#8c7b60',more:true}
+  ];
+  const drawBranch=(fromY,items)=>{
+    items.forEach(({y,label,bg,ink,more})=>{
+      el('path',{
+        d:`M 250 ${fromY} C 268 ${fromY}, 268 ${y}, 282 ${y}`,
+        fill:'none',stroke:ink,'stroke-width':more?1.1:1.3,
+        ...(more?{'stroke-dasharray':'2.5 2.5'}:{}),opacity:more?.45:.7
+      });
+      el('line',{x1:378,y1:y,x2:404,y2:y,stroke:ink,'stroke-width':more?1.05:1.2,'stroke-dasharray':'2 2.5',opacity:more?.4:.68});
+      el('circle',{cx:406,cy:y,r:more?1.8:2.1,fill:'#9d6352',opacity:more?.4:.75});
+      el('rect',{
+        x:282,y:y-10.5,width:96,height:21,rx:10.5,fill:bg,stroke:ink,'stroke-width':1,
+        ...(more?{'stroke-dasharray':'3 3','stroke-opacity':.48}:{'stroke-opacity':.35})
+      });
+      if(!more)el('circle',{cx:294,cy:y,r:2.2,fill:ink});
+      el('text',{
+        x:more?330:334,y:y+4,'text-anchor':'middle',fill:more?'#84755d':ink,
+        class:more?'diagram-sub':'diagram-pill'
+      },label);
+    });
+  };
+  drawBranch(69,topPills);
+  drawBranch(170,botPills);
+  // Col 1: old narrow role
+  el('rect',{x:4,y:88,width:90,height:74,rx:10,fill:'#efeae0',stroke:'#b7a787','stroke-width':1.2,'stroke-dasharray':'4 3'});
+  el('text',{x:49,y:113,'text-anchor':'middle',class:'diagram-old-title'},'单一岗位');
+  el('text',{x:49,y:132,'text-anchor':'middle',class:'diagram-sub'},'只做单一环节');
+  el('text',{x:49,y:149,'text-anchor':'middle',class:'diagram-sub'},'名额变少');
+  // Col 2: two main lines
+  el('rect',{x:124,y:38,width:126,height:62,rx:11,fill:'#dbe9f0',stroke:'#416f96','stroke-width':1.35});
+  el('text',{x:187,y:64,'text-anchor':'middle',fill:'#2f5778',class:'diagram-main-title'},'用 AI 提效');
+  el('text',{x:187,y:84,'text-anchor':'middle',fill:'#4e6c82',class:'diagram-sub'},'AI 全栈 · 独立交付');
+  el('rect',{x:124,y:139,width:126,height:62,rx:11,fill:'#deece5',stroke:'#39796e','stroke-width':1.35});
+  el('text',{x:187,y:165,'text-anchor':'middle',fill:'#2a5e55',class:'diagram-main-title'},'用 AI 做业务');
+  el('text',{x:187,y:185,'text-anchor':'middle',fill:'#496d66',class:'diagram-sub'},'AI 应用 · Agent 落地');
   // Col 4: vertical gate showing the raised interview bar right where candidates get blocked
-  el('rect',{x:408,y:36,width:106,height:174,rx:11,fill:'#f5ece3',stroke:'#9d6352','stroke-width':1.2,'stroke-dasharray':'4 3','stroke-opacity':.6});
+  el('rect',{x:408,y:34,width:106,height:186,rx:11,fill:'#f5ece3',stroke:'#9d6352','stroke-width':1.2,'stroke-dasharray':'4 3','stroke-opacity':.6});
   el('text',{x:461,y:58,'text-anchor':'middle',fill:'#9d6352',class:'diagram-gate-hint'},'光会用工具不够');
   const checks=['真会用 AI','懂底层原理','有真实作品'];
   checks.forEach((label,i)=>{
-    const y=72+i*44;
+    const y=74+i*46;
     el('rect',{x:418,y,width:86,height:32,rx:7,fill:'#fbf8f3',stroke:'#9d6352','stroke-width':.9,'stroke-opacity':.35});
     el('text',{x:461,y:y+20.5,'text-anchor':'middle',fill:'#6a453a',class:'diagram-gate-item'},label);
   });
   // Subtle brace under Col 3 & Col 4 + matching sage pill with connector arrow pointing straight into the right service panel
-  el('path',{d:'M 288 214 C 288 222, 296 222, 310 222 L 382 222 C 389 222, 392 225, 392 229 C 392 225, 395 222, 402 222 L 486 222 C 500 222, 508 222, 508 214',fill:'none',stroke:'#727d42','stroke-width':1.15,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.5});
-  el('rect',{x:288,y:232,width:206,height:26,rx:13,fill:'#e5e8d4',stroke:'#727d42','stroke-width':.9,'stroke-opacity':.35});
-  el('text',{x:391,y:249.5,'text-anchor':'middle',fill:'#566130',class:'diagram-service-note'},'我们 1 对 1 帮你打通这两环');
-  el('path',{d:'M 494 245 L 516 245 M 511 240.5 L 516.5 245 L 511 249.5',fill:'none',stroke:'#727d42','stroke-width':1.35,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.75});
+  el('path',{d:'M 288 225 C 288 233, 296 233, 310 233 L 382 233 C 389 233, 392 236, 392 240 C 392 236, 395 233, 402 233 L 486 233 C 500 233, 508 233, 508 225',fill:'none',stroke:'#727d42','stroke-width':1.15,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.5});
+  el('rect',{x:288,y:243,width:206,height:26,rx:13,fill:'#e5e8d4',stroke:'#727d42','stroke-width':.9,'stroke-opacity':.35});
+  el('text',{x:391,y:260.5,'text-anchor':'middle',fill:'#566130',class:'diagram-service-note'},'我们 1 对 1 帮你打通这两环');
+  el('path',{d:'M 494 256 L 516 256 M 511 251.5 L 516.5 256 L 511 260.5',fill:'none',stroke:'#727d42','stroke-width':1.35,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.75});
   return svg;
 }
 function renderDetailBoard(page,visible) {
