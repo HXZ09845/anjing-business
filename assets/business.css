@@ -482,3 +482,53 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 }
 @media(min-width:601px) and (max-width:1000px){.team-view .team-roster{grid-template-columns:1fr}.team-view .team-member:nth-last-child(2){border-bottom:0}}
 @media(max-width:600px){.team-view .capability-overview{width:100%;max-width:360px;margin:auto}.radar-label{font-size:16px}.team-view{gap:18px}}
+
+/* Fill the paper: larger portraits and type, with an uncluttered silhouette. */
+.service-story.team-view{max-width:none;width:100%;padding:20px 30px;gap:14px 24px}
+.radar-label{font-size:19px}
+@media(min-width:1001px){
+ .service-story.team-view{grid-template-columns:minmax(300px,32%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .team-view .story-header{align-self:start}
+ .team-view .capability-overview{width:100%;max-width:540px;justify-self:center}
+ .team-view .team-roster{height:100%;grid-template-rows:repeat(4,minmax(min-content,1fr));align-content:stretch;column-gap:26px}
+ .team-view .team-member{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;align-items:center}
+ .team-view .team-avatar{width:64px;height:64px;margin:0}
+ .team-view .team-member h2{font-size:24px}
+ .team-view .team-member p{font-size:16px;line-height:1.65;margin-top:8px}
+ .team-view .skill-tag{font-size:14px;padding:2px 6px}
+}
+@media(min-width:601px) and (max-width:1000px){
+ .service-story.team-view{grid-template-columns:minmax(240px,36%) minmax(0,1fr)}
+ .team-view .team-avatar{width:60px;height:60px}
+ .team-view .team-member{grid-template-columns:60px minmax(0,1fr)}
+ .team-view .team-member h2{font-size:23px}
+ .team-view .team-member p{font-size:16px}
+ .team-view .skill-tag{font-size:14px}
+}
+@media(max-width:600px){
+ .service-story.team-view{padding:22px 26px}
+ .team-view .capability-overview{max-width:420px;margin:0 auto}
+ .team-view .team-member{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:18px 0}
+ .team-view .team-avatar{width:60px;height:60px}
+ .team-view .team-member h2{font-size:23px}
+ .team-view .team-member p{font-size:16px}
+ .radar-label{font-size:21px}
+}
+
+@media(min-width:1001px){
+ .team-view{--team-portrait:clamp(60px,5vw,82px)}
+ .team-view .team-member{grid-template-columns:var(--team-portrait) minmax(0,1fr)}
+ .team-view .team-avatar{width:var(--team-portrait);height:var(--team-portrait)}
+ .team-view .team-member h2{font-size:clamp(22px,1.8vw,30px)}
+ .team-view .team-member p{font-size:clamp(15px,1.1vw,19px)}
+ .team-view .skill-tag{font-size:clamp(13px,.95vw,16px)}
+}
+@media(min-width:1001px) and (max-height:740px){
+ .service-story.team-view{padding:16px 26px;gap:10px 20px}
+ .team-view{--team-portrait:60px}
+ .team-view .team-roster{column-gap:20px}
+ .team-view .team-member{padding:8px 0;gap:10px}
+ .team-view .team-member h2{font-size:22px}
+ .team-view .team-member p{font-size:15px;line-height:1.5;margin-top:5px}
+ .team-view .skill-tag{font-size:13px;padding:1px 5px}
+}

@@ -309,7 +309,7 @@ body { margin:0; color:#282a25; background:#edeae2; font-family:"Helvetica Neue"
         <section class="story-work" aria-label="实际怎么做"><h2>我们一起做什么</h2><ol class="story-steps"></ol><p class="story-bring"></p></section>
         <section class="story-delivery" aria-label="交付内容"><span class="story-margin-note">合作之后，留下什么</span><h2 class="story-delivery-title"></h2><dl class="story-results"></dl></section>
       </div>
-      <section class="capability-overview" aria-label="团队领域人数雷达图" hidden><div class="team-radar"></div><p class="radar-caption">领域覆盖 · 数字为成员人数</p></section>
+      <section class="capability-overview" aria-label="团队领域能力图" hidden><div class="team-radar"></div></section>
       <ol class="team-roster" aria-label="团队成员" hidden>
         <li class="team-member"><img class="team-avatar" src="assets/team/lucky-v2.webp" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>lucky</h2><span class="team-tags"><span class="skill-tag tone-agent">Agent</span><span class="skill-tag tone-fullstack">全栈</span><span class="skill-tag tone-infra">AI 工程</span></span><p>专注 Agent 系统架构、全栈研发与产品化交付</p></div></li>
         <li class="team-member"><img class="team-avatar" src="assets/team/fanfan-v2.webp" alt="" aria-hidden="true" width="72" height="72"><div class="team-member-copy"><h2>繁凡</h2><span class="team-tags"><span class="skill-tag tone-finance">金融</span><span class="skill-tag tone-law">法律</span><span class="skill-tag tone-knowledge">知识图谱</span></span><p>覆盖金融与法律领域知识、知识图谱构建</p></div></li>
@@ -1281,21 +1281,15 @@ function renderTeamRadar() {
   });
   const data=[...entries.values()],max=Math.max(1,...data.map(d=>d.count));
   const root=detailSection.querySelector('.team-radar');root.replaceChildren();
-  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 400 400');svg.setAttribute('role','img');svg.setAttribute('aria-label',data.map(d=>d.label+' '+d.count+'人').join('，'));
+  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 480 480');svg.setAttribute('role','img');svg.setAttribute('aria-label','团队领域覆盖：'+data.map(d=>d.label).join('、'));
   const make=(tag,attrs,text)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;svg.append(node);return node;};
-  const point=(i,r)=>{const angle=-Math.PI/2+i*Math.PI*2/data.length;return [200+Math.cos(angle)*r,200+Math.sin(angle)*r];};
-  const coords=r=>data.map((_,i)=>point(i,r).join(',')).join(' ');
-  for(let ring=1;ring<=max;ring++) {
-    make('polygon',{points:coords(112*ring/max),fill:'none',stroke:'#ad9e8470','stroke-width':1});
-    make('text',{x:205,y:200-112*ring/max+5,class:'radar-scale'},ring);
-  }
-  data.forEach((d,i)=>{const [x,y]=point(i,112);make('line',{x1:200,y1:200,x2:x,y2:y,stroke:'#ad9e8440','stroke-width':1});});
-  make('polygon',{points:data.map((d,i)=>point(i,112*d.count/max).join(',')).join(' '),fill:'#719a982a',stroke:'#517e82','stroke-width':2,'stroke-linejoin':'round'});
+  const point=(i,r)=>{const angle=-Math.PI/2+i*Math.PI*2/data.length;return [240+Math.cos(angle)*r,240+Math.sin(angle)*r];};
+  make('polygon',{points:data.map((d,i)=>point(i,92+56*d.count/max).join(',')).join(' '),fill:'#719a982a',stroke:'#517e82','stroke-width':2,'stroke-linejoin':'round'});
   data.forEach((d,i)=>{
-    const [x,y]=point(i,112*d.count/max);const dot=make('circle',{cx:x,cy:y,r:3.5,fill:d.color});
-    const title=document.createElementNS(ns,'title');title.textContent=d.label+'：'+d.count+'人';dot.append(title);
-    const [lx,ly]=point(i,145);const anchor=lx>214?'start':lx<186?'end':'middle';
-    make('text',{x:lx,y:ly,'text-anchor':anchor,'dominant-baseline':'middle',fill:d.color,class:'radar-label'},d.label+' '+d.count);
+    const [x,y]=point(i,92+56*d.count/max);const dot=make('circle',{cx:x,cy:y,r:3.5,fill:d.color});
+    const title=document.createElementNS(ns,'title');title.textContent=d.label;dot.append(title);
+    const [lx,ly]=point(i,184);const anchor=lx>254?'start':lx<226?'end':'middle';
+    make('text',{x:lx,y:ly,'text-anchor':anchor,'dominant-baseline':'middle',fill:d.color,class:'radar-label'},d.label);
   });
   root.append(svg);
 }
