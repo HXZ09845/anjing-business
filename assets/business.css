@@ -636,3 +636,6 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .career-deliverable {font-size:12.5px;padding:1px 8px}
  .career-step-body p {font-size:14px;line-height:1.6}
 }
+@media(min-width:601px){
+ .stage .hand.profile-hand[data-card-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));width:min(78vw,980px);gap:24px}
+}
