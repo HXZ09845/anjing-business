@@ -647,16 +647,19 @@ const detailPages={
     "workTitle": "1 对 1 规划 · 三步帮你选对路、跨过门槛",
     "work": [
       [
-        "盘清个人优势",
-        "理清你的学历经历、擅长什么、校招还是社招、有多少准备时间，定好主攻与备选方向，判断是原岗升级还是顺势转向。"
+        "先定方向",
+        "结合你的背景、优势和时间，定好原岗升级还是转方向。",
+        ["学历与经历", "主攻 / 备选", "校招 / 社招"]
       ],
       [
-        "对照真实岗位",
-        "拿目标岗位的真实要求一项项对照，分清哪些旧经验能直接放大，哪些原理、项目作品和简历缺口必须优先补齐。"
+        "再找差距",
+        "对照目标岗位真实要求，分清哪些能复用、哪些必须先补。",
+        ["底层原理", "代表作项目", "简历与表达"]
       ],
       [
-        "倒排求职节奏",
-        "按春招、秋招或社招节点排好学习、做代表作、改简历和投递顺序，明确每一步的达标标准与后续是否衔接成长或陪跑。"
+        "排好路线",
+        "按求职时间倒排先后顺序，每一步做到什么标准都写清楚。",
+        ["学习与项目", "简历与投递", "达标节点"]
       ]
     ],
     "delivery": "看清变化，也看清自己",
@@ -1243,7 +1246,7 @@ function renderDetailBoard(page,visible) {
     const right=document.createElement('section');right.className='career-steps-panel';
     right.setAttribute('aria-label','三步规划与交付');
     const steps=document.createElement('ol');steps.className='career-timeline';
-    page.work.forEach(([title,copy],i)=>{
+    page.work.forEach(([title,copy,points],i)=>{
       const li=document.createElement('li');li.className='career-step tone-'+page.tones[i];
       const num=document.createElement('span');num.className='career-step-num';num.textContent='0'+(i+1);
       const body=document.createElement('div');body.className='career-step-body';
@@ -1252,7 +1255,13 @@ function renderDetailBoard(page,visible) {
       const pill=document.createElement('span');pill.className='career-deliverable';pill.textContent='→ '+page.results[i][0];
       head.append(h,pill);
       const p=document.createElement('p');p.textContent=copy;
-      body.append(head,p);li.append(num,body);steps.append(li);
+      body.append(head,p);
+      if(points?.length) {
+        const meta=document.createElement('div');meta.className='career-step-points';
+        for(const item of points) {const span=document.createElement('span');span.textContent=item;meta.append(span);}
+        body.append(meta);
+      }
+      li.append(num,body);steps.append(li);
     });
     right.append(steps);
     split.append(left,right);
