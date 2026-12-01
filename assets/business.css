@@ -450,3 +450,14 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .board-view .story-footer {display:flex;flex-direction:column;align-items:stretch;gap:16px}
  .board-view .story-actions {align-items:flex-start}
 }
+
+/* Individual expertise labels; identical domains share their color. */
+.tone-fullstack{--ink:#526e80;--wash:#dee8ec}
+.tone-finance{--ink:#986d31;--wash:#f0e5d1}
+.tone-customer{--ink:#517d63;--wash:#e0ebdf}
+.tone-education{--ink:#7a7845;--wash:#eae8d7}
+.tone-fde{--ink:#477e85;--wash:#dcebed}
+.capability-map.domain-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 9px;max-width:920px;margin-inline:auto}
+.domain-legend .skill-tag{font-size:14px;padding:3px 8px}
+.team-tags{row-gap:5px}
+@media(min-width:601px){.team-member-copy .team-tags{max-width:100%}}
