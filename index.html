@@ -1284,9 +1284,10 @@ function renderTeamRadar() {
   const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 480 480');svg.setAttribute('role','img');svg.setAttribute('aria-label','团队领域覆盖：'+data.map(d=>d.label).join('、'));
   const make=(tag,attrs,text)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;svg.append(node);return node;};
   const point=(i,r)=>{const angle=-Math.PI/2+i*Math.PI*2/data.length;return [240+Math.cos(angle)*r,240+Math.sin(angle)*r];};
-  make('polygon',{points:data.map((d,i)=>point(i,92+56*d.count/max).join(',')).join(' '),fill:'#719a982a',stroke:'#517e82','stroke-width':2,'stroke-linejoin':'round'});
+  make('polygon',{points:data.map((_,i)=>point(i,148).join(',')).join(' '),fill:'none',stroke:'#ad9e8488','stroke-width':1.3,'stroke-linejoin':'round'});
+  make('polygon',{points:data.map((d,i)=>point(i,148*d.count/max).join(',')).join(' '),fill:'#719a982a',stroke:'#517e82','stroke-width':2,'stroke-linejoin':'round'});
   data.forEach((d,i)=>{
-    const [x,y]=point(i,92+56*d.count/max);const dot=make('circle',{cx:x,cy:y,r:3.5,fill:d.color});
+    const [x,y]=point(i,148*d.count/max);const dot=make('circle',{cx:x,cy:y,r:3.5,fill:d.color});
     const title=document.createElementNS(ns,'title');title.textContent=d.label;dot.append(title);
     const [lx,ly]=point(i,184);const anchor=lx>254?'start':lx<226?'end':'middle';
     make('text',{x:lx,y:ly,'text-anchor':anchor,'dominant-baseline':'middle',fill:d.color,class:'radar-label'},d.label);
