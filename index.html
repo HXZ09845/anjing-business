@@ -625,49 +625,49 @@ const detailPages={
   "0-0": {
     "title": "求职规划",
     "category": "知识付费 · 校招 / 社招",
-    "hook": "看清 AI 时代的岗位风向，找到离你最近的胜算路径",
-    "intro": "顺势不是推倒重来去挤同一个热门词，而是结合你的专业底盘与求职窗口，1 对 1 找准胜算最高的切入点。",
+    "hook": "看清 AI 时代的招人变化，找到最适合你的求职路",
+    "intro": "不用推倒重来去挤同一个热门岗，结合你的背景、优势和求职时间，1 对 1 找准最稳的切入点。",
     "bring": "一份现有简历、想投的方向，以及你的求职窗口与可投入时间。",
     "layout": "career-plan",
-    "trendsLabel": "当下与未来的三大风向变化",
+    "trendsLabel": "当下与未来的三个招人变化",
     "trends": [
       [
-        "边界消融",
-        "纯执行名额收窄 → 借 AI 独立走通研发 / 业务闭环"
+        "分工变宽",
+        "只做单一环节的岗位变少，更需要能借 AI 独立把事做完的人"
       ],
       [
-        "考核升级",
-        "会调工具 → 考察底层理解与真实落地证据"
+        "面试变深",
+        "光会用 AI 工具不够了，现在看懂不懂原理、有没有真做出来的作品"
       ],
       [
-        "双向分化",
-        "拉高交付效能底盘 / 转化为 AI 业务新价值"
+        "岗位分流",
+        "一边招“用 AI 提效的全栈”，一边招“把 AI 做成业务的落地人才”"
       ]
     ],
-    "workTitle": "1 对 1 规划 · 三步落到你的路线",
+    "workTitle": "1 对 1 规划 · 三步理清你的求职路",
     "work": [
       [
-        "盘清个人底盘",
-        "梳理教育与工作经历、强项、校招/社招处境与可投入时间，明确主攻备选、升级还是转切及取舍依据。"
+        "盘清个人优势",
+        "理清你的学历经历、擅长什么、校招还是社招、有多少准备时间，定好主攻与备选方向，判断是原岗升级还是顺势转向。"
       ],
       [
-        "对齐新岗位门槛",
-        "对照目标方向真实招聘要求，分清可复用的旧经验，以及须优先补齐的原理、工程闭环与作品证据。"
+        "对照真实岗位",
+        "拿目标岗位的真实要求一项项对照，分清哪些旧经验能直接放大，哪些原理、项目作品和简历缺口必须优先补齐。"
       ],
       [
-        "倒排求职行动线",
-        "结合春招、秋招或社招窗口排定学习、代表作、简历与投递节奏，明确达标节点及后续衔接方式。"
+        "倒排求职节奏",
+        "按春招、秋招或社招节点排好学习、做代表作、改简历和投递顺序，明确每一步的达标标准与后续是否衔接成长或陪跑。"
       ]
     ],
-    "delivery": "顺应趋势，也尊重你的底盘",
+    "delivery": "看清变化，也看清自己",
     "results": [
       [
         "方向取舍建议",
-        "主攻与备选方向、升级还是转切，以及为什么这样选"
+        "主攻与备选方向、升级还是转向，以及为什么这样选"
       ],
       [
         "优先级差距清单",
-        "可复用优势与须优先补齐的能力、作品及简历材料"
+        "能复用的优势，以及必须先补的能力、作品和简历材料"
       ],
       [
         "分阶段行动路线",
@@ -1158,35 +1158,34 @@ function createCareerTrendDiagram() {
     return node;
   };
   // Column kickers
-  el('text',{x:54,y:18,'text-anchor':'middle',class:'diagram-kicker'},'旧切面收窄');
-  el('text',{x:228,y:18,'text-anchor':'middle',class:'diagram-kicker'},'需求双向分化');
-  el('text',{x:412,y:18,'text-anchor':'middle',class:'diagram-kicker'},'因人切入路径');
+  el('text',{x:60,y:18,'text-anchor':'middle',class:'diagram-kicker'},'过去');
+  el('text',{x:230,y:18,'text-anchor':'middle',class:'diagram-kicker'},'现在招两类人');
+  el('text',{x:415,y:18,'text-anchor':'middle',class:'diagram-kicker'},'按背景切入');
   // Branch flow curves: left -> two main lines
-  el('path',{d:'M 106 106 C 134 106, 134 62, 162 62',fill:'none',stroke:'#416f96','stroke-width':1.8,opacity:.72});
-  el('path',{d:'M 106 106 C 134 106, 134 150, 162 150',fill:'none',stroke:'#39796e','stroke-width':1.8,opacity:.72});
+  el('path',{d:'M 114 106 C 136 106, 136 62, 158 62',fill:'none',stroke:'#416f96','stroke-width':1.8,opacity:.72});
+  el('path',{d:'M 114 106 C 136 106, 136 150, 158 150',fill:'none',stroke:'#39796e','stroke-width':1.8,opacity:.72});
   // Secondary fan-out curves: two main lines -> 5 personalized entry pills
   const pillYs=[40,74,108,142,176];
-  const leftAnchors=[[294,62],[294,62],[294,106],[294,150],[294,150]];
   const fanColors=['#526e80','#416f96','#836b98','#39796e','#9b7239'];
   // subtle connector between two main lines for cross-disciplinary roles
-  el('path',{d:'M 294 62 C 316 62, 316 108, 356 108',fill:'none',stroke:'#836b98','stroke-width':1.2,'stroke-dasharray':'3 3',opacity:.65});
-  el('path',{d:'M 294 150 C 316 150, 316 108, 356 108',fill:'none',stroke:'#836b98','stroke-width':1.2,'stroke-dasharray':'3 3',opacity:.65});
-  el('path',{d:'M 294 62 C 324 62, 326 40, 356 40',fill:'none',stroke:fanColors[0],'stroke-width':1.4,opacity:.7});
-  el('path',{d:'M 294 62 C 324 62, 326 74, 356 74',fill:'none',stroke:fanColors[1],'stroke-width':1.4,opacity:.7});
-  el('path',{d:'M 294 150 C 324 150, 326 142, 356 142',fill:'none',stroke:fanColors[3],'stroke-width':1.4,opacity:.7});
-  el('path',{d:'M 294 150 C 324 150, 326 176, 356 176',fill:'none',stroke:fanColors[4],'stroke-width':1.4,opacity:.7});
-  // Left node: old narrow execution
-  el('rect',{x:6,y:76,width:100,height:60,rx:10,fill:'#efeae0',stroke:'#b7a787','stroke-width':1.2,'stroke-dasharray':'4 3'});
-  el('text',{x:56,y:101,'text-anchor':'middle',class:'diagram-old-title'},'单一执行');
-  el('text',{x:56,y:120,'text-anchor':'middle',class:'diagram-sub'},'薄切面收窄');
+  el('path',{d:'M 302 62 C 322 62, 322 108, 358 108',fill:'none',stroke:'#836b98','stroke-width':1.2,'stroke-dasharray':'3 3',opacity:.65});
+  el('path',{d:'M 302 150 C 322 150, 322 108, 358 108',fill:'none',stroke:'#836b98','stroke-width':1.2,'stroke-dasharray':'3 3',opacity:.65});
+  el('path',{d:'M 302 62 C 328 62, 330 40, 358 40',fill:'none',stroke:fanColors[0],'stroke-width':1.4,opacity:.7});
+  el('path',{d:'M 302 62 C 328 62, 330 74, 358 74',fill:'none',stroke:fanColors[1],'stroke-width':1.4,opacity:.7});
+  el('path',{d:'M 302 150 C 328 150, 330 142, 358 142',fill:'none',stroke:fanColors[3],'stroke-width':1.4,opacity:.7});
+  el('path',{d:'M 302 150 C 328 150, 330 176, 358 176',fill:'none',stroke:fanColors[4],'stroke-width':1.4,opacity:.7});
+  // Left node: old narrow role
+  el('rect',{x:6,y:76,width:108,height:60,rx:10,fill:'#efeae0',stroke:'#b7a787','stroke-width':1.2,'stroke-dasharray':'4 3'});
+  el('text',{x:60,y:101,'text-anchor':'middle',class:'diagram-old-title'},'单一岗位');
+  el('text',{x:60,y:120,'text-anchor':'middle',class:'diagram-sub'},'只做单一环节');
   // Middle top node: Efficiency & fullstack
-  el('rect',{x:162,y:34,width:132,height:56,rx:11,fill:'#dbe9f0',stroke:'#416f96','stroke-width':1.4});
-  el('text',{x:228,y:58,'text-anchor':'middle',fill:'#2f5778',class:'diagram-main-title'},'提效底盘');
-  el('text',{x:228,y:76,'text-anchor':'middle',fill:'#4e6c82',class:'diagram-sub'},'AI 全栈 · 研发闭环');
+  el('rect',{x:158,y:34,width:144,height:56,rx:11,fill:'#dbe9f0',stroke:'#416f96','stroke-width':1.4});
+  el('text',{x:230,y:58,'text-anchor':'middle',fill:'#2f5778',class:'diagram-main-title'},'用 AI 提效');
+  el('text',{x:230,y:76,'text-anchor':'middle',fill:'#4e6c82',class:'diagram-sub'},'AI 全栈 · 独立交付');
   // Middle bottom node: AI business value
-  el('rect',{x:162,y:122,width:132,height:56,rx:11,fill:'#deece5',stroke:'#39796e','stroke-width':1.4});
-  el('text',{x:228,y:146,'text-anchor':'middle',fill:'#2a5e55',class:'diagram-main-title'},'业务新价值');
-  el('text',{x:228,y:164,'text-anchor':'middle',fill:'#496d66',class:'diagram-sub'},'AI 应用 · Agent 落地');
+  el('rect',{x:158,y:122,width:144,height:56,rx:11,fill:'#deece5',stroke:'#39796e','stroke-width':1.4});
+  el('text',{x:230,y:146,'text-anchor':'middle',fill:'#2a5e55',class:'diagram-main-title'},'用 AI 做业务');
+  el('text',{x:230,y:164,'text-anchor':'middle',fill:'#496d66',class:'diagram-sub'},'AI 应用 · Agent 落地');
   // Right column: 5 personalized entry pills
   const pills=[
     ['工程全栈','#dee8ec','#425d6e'],
@@ -1197,13 +1196,13 @@ function createCareerTrendDiagram() {
   ];
   pills.forEach(([label,bg,ink],i)=>{
     const y=pillYs[i]-13;
-    el('rect',{x:356,y,width:116,height:26,rx:13,fill:bg,stroke:ink,'stroke-width':1,'stroke-opacity':.35});
-    el('circle',{cx:370,cy:pillYs[i],r:2.8,fill:ink});
-    el('text',{x:418,y:pillYs[i]+4.5,'text-anchor':'middle',fill:ink,class:'diagram-pill'},label);
+    el('rect',{x:358,y,width:114,height:26,rx:13,fill:bg,stroke:ink,'stroke-width':1,'stroke-opacity':.35});
+    el('circle',{cx:372,cy:pillYs[i],r:2.8,fill:ink});
+    el('text',{x:419,y:pillYs[i]+4.5,'text-anchor':'middle',fill:ink,class:'diagram-pill'},label);
   });
   // Bottom baseline bar: AI capability as new default baseline
   el('line',{x1:10,y1:204,x2:470,y2:204,stroke:'#b7a787','stroke-width':1,'stroke-dasharray':'2 4',opacity:.75});
-  el('text',{x:240,y:225,'text-anchor':'middle',class:'diagram-base'},'考核基本盘：AI 能力 · 底层理解 · 真实落地证据');
+  el('text',{x:240,y:225,'text-anchor':'middle',class:'diagram-base'},'面试必看：真会用 AI · 懂原理 · 有做出来的作品');
   return svg;
 }
 function renderDetailBoard(page,visible) {
