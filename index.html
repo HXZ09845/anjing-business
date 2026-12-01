@@ -1242,7 +1242,6 @@ function renderDetailBoard(page,visible) {
     left.append(diagramWrap);
     const right=document.createElement('section');right.className='career-steps-panel';
     right.setAttribute('aria-label','三步规划与交付');
-    const kicker=document.createElement('p');kicker.className='career-panel-kicker';kicker.textContent=page.workTitle||'1 对 1 规划 · 三步理清你的求职路';
     const steps=document.createElement('ol');steps.className='career-timeline';
     page.work.forEach(([title,copy],i)=>{
       const li=document.createElement('li');li.className='career-step tone-'+page.tones[i];
@@ -1255,7 +1254,7 @@ function renderDetailBoard(page,visible) {
       const p=document.createElement('p');p.textContent=copy;
       body.append(head,p);li.append(num,body);steps.append(li);
     });
-    right.append(kicker,steps);
+    right.append(steps);
     split.append(left,right);
     board.append(split);
     return;
