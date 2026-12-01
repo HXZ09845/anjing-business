@@ -1146,7 +1146,7 @@ const detailSection=document.querySelector('.service-details');
 function createCareerTrendDiagram() {
   const ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 520 262');
+  svg.setAttribute('viewBox','0 0 520 272');
   svg.setAttribute('role','img');
   svg.setAttribute('aria-label','AI 时代招人变化与服务环节示意图：分工变宽使单一岗位名额变少，岗位分流向用 AI 提效与用 AI 做业务，按背景切入具体方向，最后面对面试变深关卡（真会用 AI、懂底层原理、有真实作品）；我们的 1 对 1 规划帮你选准切入方向并跨过面试门槛');
   svg.classList.add('career-trend-svg');
@@ -1221,9 +1221,10 @@ function createCareerTrendDiagram() {
     el('rect',{x:418,y,width:86,height:32,rx:7,fill:'#fbf8f3',stroke:'#9d6352','stroke-width':.9,'stroke-opacity':.35});
     el('text',{x:461,y:y+20.5,'text-anchor':'middle',fill:'#6a453a',class:'diagram-gate-item'},label);
   });
-  // Service scope bracket spanning Col 3 (pick right direction) + Col 4 (pass interview gate)
-  el('path',{d:'M 282 212 L 282 220 L 514 220 L 514 212',fill:'none',stroke:'#727d42','stroke-width':1.3,opacity:.75});
-  el('text',{x:398,y:243,'text-anchor':'middle',fill:'#5d6834',class:'diagram-service-note'},'我们 1 对 1 帮你打通这两环 →');
+  // Soft organic curly brace + sage pill spanning Col 3 (pick right direction) + Col 4 (pass interview gate)
+  el('path',{d:'M 286 210 C 286 221, 296 221, 314 221 L 386 221 C 394 221, 398 224, 398 229 C 398 224, 402 221, 410 221 L 482 221 C 500 221, 510 221, 510 210',fill:'none',stroke:'#727d42','stroke-width':1.25,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.55});
+  el('rect',{x:292,y:236,width:212,height:28,rx:14,fill:'#e8ead7',stroke:'#727d42','stroke-width':.9,'stroke-opacity':.32});
+  el('text',{x:398,y:254.5,'text-anchor':'middle',fill:'#566130',class:'diagram-service-note'},'我们 1 对 1 帮你打通这两环 →');
   return svg;
 }
 function renderDetailBoard(page,visible) {
