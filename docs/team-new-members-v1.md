@@ -13,3 +13,11 @@ Create ONE new distinct team avatar, matching the reference's exact visual langu
 ## xz 提示词
 
 Create ONE new distinct team avatar, matching the reference's exact visual language: warm ivory paper, simple friendly 2D cartoon, hand-drawn dark brown outlines, colored-pencil and crayon grain, small black dot eyes, soft blush cheeks, oversized head, chest-up centered portrait, square composition with breathing room around hair. This is a generic illustration, no real person's likeness. No words, name, letters, symbols, border, background objects, photorealism or 3D. Character: soft short dark brown hair with a slightly tousled fringe, gently smiling, no glasses, muted sage green jacket over an ivory shirt. Distinct face and hairstyle from other avatars. Preserve a clean warm paper background.
+
+## jasper 资料补全
+
+姓名使用 jasper。领域：全栈、Agent、AI 工程、跨境电商、智能广告、业务自动化。
+
+专注全栈研发、Agent 系统构建与智能商业应用，深耕跨境电商、广告投放及业务自动化场景
+
+能力图继续从实际成员标签自动聚合。
