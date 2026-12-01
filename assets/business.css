@@ -550,6 +550,7 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 }
 .career-diagram-wrap {width:100%}
 .career-trend-svg {display:block;width:100%;height:auto;overflow:visible}
+.career-trend-svg rect {stroke:none}
 .diagram-kicker {font:400 12.5px "Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.05em}
 .diagram-old-title {font:400 16px "Kaiti SC","STKaiti","KaiTi",serif;fill:#6e6353}
 .diagram-main-title {font:400 17px "Kaiti SC","STKaiti","KaiTi",serif}
