@@ -486,24 +486,17 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 /* Fill the paper: larger portraits and type, with an uncluttered silhouette. */
 .service-story.team-view{max-width:none;width:100%;padding:20px 30px;gap:14px 24px}
 .radar-label{font-size:19px}
+@media(min-width:601px){
+ .service-story.team-view{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;align-items:stretch}
+ .team-view .story-header{grid-column:1/-1;align-self:start}
+ .team-view .team-roster{width:100%;max-width:1280px;margin-inline:auto;column-gap:clamp(28px,4vw,56px)}
+}
 @media(min-width:1001px){
- .service-story.team-view{grid-template-columns:minmax(300px,32%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
- .team-view .story-header{align-self:start}
- .team-view .capability-overview{width:100%;max-width:540px;justify-self:center}
- .team-view .team-roster{height:100%;grid-template-rows:repeat(5,minmax(min-content,1fr));align-content:stretch;column-gap:26px}
- .team-view .team-member{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;align-items:center}
- .team-view .team-avatar{width:64px;height:64px;margin:0}
- .team-view .team-member h2{font-size:24px}
- .team-view .team-member p{font-size:16px;line-height:1.65;margin-top:8px}
- .team-view .skill-tag{font-size:14px;padding:2px 6px}
+ .service-story.team-view{grid-template-columns:minmax(0,1fr);padding:clamp(20px,3vh,34px) clamp(28px,4vw,56px)}
+ .team-view .team-roster{height:100%;grid-template-rows:repeat(5,minmax(min-content,1fr));align-content:stretch;column-gap:clamp(32px,4.2vw,64px)}
 }
 @media(min-width:601px) and (max-width:1000px){
- .service-story.team-view{grid-template-columns:minmax(240px,36%) minmax(0,1fr)}
- .team-view .team-avatar{width:60px;height:60px}
- .team-view .team-member{grid-template-columns:60px minmax(0,1fr)}
- .team-view .team-member h2{font-size:23px}
- .team-view .team-member p{font-size:16px}
- .team-view .skill-tag{font-size:14px}
+ .service-story.team-view{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
  .service-story.team-view{padding:22px 26px}
@@ -731,3 +724,9 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .self-detail-art{mask-image:linear-gradient(to right,transparent,#000 3% 97%,transparent),linear-gradient(to bottom,transparent,#000 2% 98%,transparent);mask-composite:intersect}
 .self-mobile-copy{display:none}
 @media(max-width:600px){.self-mobile-copy{display:block;margin:0;font-size:16px;line-height:1.8;color:#6d624f;text-align:center}}
+
+/* Reuse the actual Imagine link artwork from product.anjing.cc. */
+.self-site-card{position:relative;display:block;padding:0;overflow:hidden;border:1px solid #c7bca55c;background:#faf6ef;box-shadow:0 2px 3px #71634513}
+.self-page-art{display:block;width:100%;height:100%;object-fit:cover}
+.self-page-label{position:absolute;left:6%;bottom:5%;font:650 clamp(13px,1.25vw,21px)/1.2 ui-rounded,"PingFang SC",system-ui,sans-serif;color:#393a32}
+@media(max-width:600px){.self-site-card{min-height:0;aspect-ratio:2}.self-page-art{position:absolute;inset:0}.self-page-label{font-size:19px}}

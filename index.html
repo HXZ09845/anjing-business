@@ -309,10 +309,10 @@ body { margin:0; color:#282a25; background:#edeae2; font-family:"Helvetica Neue"
         <p class="self-mobile-copy">深耕计算机与 AI Agent、金融和音乐<br>持续学习，无限进步，分享与帮助</p>
         <nav class="self-site-links" aria-label="继续了解安静">
           <a class="self-site-card self-github" href="https://github.com/anjing-le" target="_blank" rel="noopener noreferrer" aria-label="GitHub：anjing-le，在新标签页打开">
-            <span class="self-site-symbol" aria-hidden="true">&lt;/&gt;</span><span class="self-site-copy"><strong>GitHub</strong><span>代码、工具与实践</span><small>github.com/anjing-le</small></span>
+            <img class="self-page-art" src="assets/profile/github-link-v1.webp" alt="安静用画笔连接河流、岛屿与探索者" width="1774" height="887" decoding="async"><span class="self-page-label">GitHub</span>
           </a>
           <a class="self-site-card self-home" href="https://anjing.cc/" target="_blank" rel="noopener noreferrer" aria-label="安静的个人主页，在新标签页打开">
-            <span class="self-site-symbol" aria-hidden="true">✦</span><span class="self-site-copy"><strong>个人主页</strong><span>从这里，继续了解我</span><small>anjing.cc</small></span>
+            <img class="self-page-art" src="assets/profile/home-link-v1.webp" alt="黄发黑卫衣的安静" width="1774" height="887" decoding="async"><span class="self-page-label">anjing.cc</span>
           </a>
           <div class="self-site-slot" aria-label="第三张页面卡片预留位置"></div>
         </nav>
@@ -1337,13 +1337,12 @@ function fillServiceDetail(key) {
   detailSection.querySelector('.service-story').classList.toggle('self-view',selfView);
   detailSection.querySelector('.self-intro-sheet').hidden=!selfView;
   const teamView=key==='3-1';
-  if(teamView)renderTeamRadar();
   const projectView=key==='1-1';
   const boardView=!teamView&&!projectView&&!selfView;
   detailSection.querySelector('.service-story').classList.toggle('board-view',boardView);
   renderDetailBoard(page,boardView);
   detailSection.querySelector('.service-story').classList.toggle('matrix-view',projectView);
-  detailSection.querySelector('.capability-overview').hidden=!teamView;
+  detailSection.querySelector('.capability-overview').hidden=true;
   detailSection.querySelector('.project-matrix').hidden=!projectView;
   detailSection.querySelector('.service-story').classList.toggle('team-view',teamView);
   detailSection.querySelector('.team-roster').hidden=!teamView;
