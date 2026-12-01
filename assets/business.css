@@ -665,28 +665,27 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 
 .tone-media{--ink:#917043;--wash:#efe6d8}
 
-/* Ten-member overview: compact portraits/tags and full-width biographies. */
+/* Ten-member overview: full-paper 2x5 layout without radar, spacious avatars and clean single-row headers. */
 @media(min-width:901px){
- .service-story.team-view{padding:12px 24px;grid-template-columns:minmax(250px,29%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 24px;align-items:stretch;overflow:hidden}
- .team-view .story-title{font-size:clamp(28px,4.5svh,40px);line-height:1.15}
- .team-view .capability-overview{align-self:center;max-width:440px}
- .team-view .team-roster{height:100%;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);align-content:space-evenly;align-self:stretch;column-gap:24px}
- .team-view .team-member{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:3px 10px;padding:6px 0;min-height:0}
- .team-view .team-member-copy{display:contents}
- .team-view .team-avatar{grid-column:1;grid-row:1/3;width:44px;height:44px;margin:0}
- .team-view .team-member h2{grid-column:2;grid-row:1;font-size:clamp(18px,2.6svh,23px);line-height:1.1;margin:0}
- .team-view .team-tags{grid-column:2;grid-row:2;gap:3px 4px;align-self:start;line-height:1.2}
- .team-view .skill-tag{font-size:13px;line-height:1.3;padding:1px 4px}
- .team-view .team-member p{grid-column:1/-1;grid-row:3;font-size:clamp(13px,1.7svh,15px);line-height:1.45;margin:3px 0 0;min-height:0;max-width:none;text-wrap:pretty}
+ .service-story.team-view{padding:clamp(16px,2.4vh,28px) clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;align-items:stretch;overflow:hidden}
+ .team-view .story-title{font-size:clamp(28px,4.2svh,42px);line-height:1.15}
+ .team-view .team-roster{width:100%;max-width:1240px;margin-inline:auto;height:100%;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);align-content:space-evenly;align-self:stretch;column-gap:clamp(36px,4.5vw,68px)}
+ .team-view .team-member{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;gap:6px 14px;padding:clamp(8px,1.2vh,14px) 0;min-height:0}
+ .team-view .team-member-copy{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0;grid-column:2;grid-row:1/3}
+ .team-view .team-avatar{grid-column:1;grid-row:1/3;width:56px;height:56px;margin:0}
+ .team-view .team-member h2{font-size:clamp(20px,2.5svh,25px);line-height:1.2;margin:0;flex:none}
+ .team-view .team-tags{gap:4px 6px;line-height:1.2}
+ .team-view .skill-tag{font-size:13.5px;line-height:1.35;padding:1px 6px}
+ .team-view .team-member p{flex-basis:100%;font-size:clamp(14px,1.65svh,16px);line-height:1.52;margin:2px 0 0;min-height:0;max-width:none;text-wrap:pretty}
 }
-@media(min-width:901px) and (max-height:720px){
- .service-story.team-view{padding:10px 22px;column-gap:18px}
- .team-view .team-roster{column-gap:20px}
- .team-view .team-member{padding:4px 0;row-gap:2px}
- .team-view .team-member p{font-size:13px;line-height:1.4;margin-top:2px}
- .team-view .skill-tag{font-size:12px}
- .team-view .team-avatar{width:40px;height:40px}
- .team-view .team-member{grid-template-columns:40px minmax(0,1fr)}
+@media(min-width:901px) and (max-height:740px){
+ .service-story.team-view{padding:12px clamp(24px,3.5vw,44px);gap:8px}
+ .team-view .team-roster{column-gap:32px}
+ .team-view .team-member{grid-template-columns:46px minmax(0,1fr);gap:4px 12px;padding:5px 0}
+ .team-view .team-avatar{width:46px;height:46px}
+ .team-view .team-member h2{font-size:20px}
+ .team-view .skill-tag{font-size:12.5px;padding:1px 5px}
+ .team-view .team-member p{font-size:13.5px;line-height:1.42;margin-top:1px}
 }
 
 /* Image-authored introduction with independent, replaceable webpage card slots. */
