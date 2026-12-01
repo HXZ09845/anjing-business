@@ -761,3 +761,21 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .career-steps-panel {background:transparent;border-color:transparent}
  .diagram-service-wash {fill:transparent;stroke:transparent}
 }
+
+/* Career planning: color alone defines groups; use the full sheet for reading. */
+.service-details[data-service="0-0"] .career-connected-wash path {stroke:none}
+.service-details[data-service="0-0"] .career-steps-panel,
+.service-details[data-service="0-0"] .career-deliverable,
+.service-details[data-service="0-0"] .career-step-num {border-color:transparent;box-shadow:none}
+@media(min-width:961px) {
+ .service-details[data-service="0-0"] .service-story.board-view {
+  padding:clamp(16px,2.3svh,26px) clamp(22px,2.5vw,40px);gap:clamp(10px,1.5svh,16px);
+ }
+ .detail-board.is-career-plan {min-height:0}
+ .career-plan-split {width:100%;min-height:0;--split-gap:clamp(14px,1.5vw,22px)}
+ .career-steps-panel {justify-content:center;padding:clamp(18px,2.7svh,28px) clamp(18px,2vw,28px)}
+ .career-timeline {gap:clamp(24px,4.5svh,44px)}
+ .career-step-body p {font-size:clamp(15px,1.2vw,19px)}
+ .career-step-head h2 {font-size:clamp(22px,1.85vw,29px)}
+ .career-step-points {font-size:clamp(13px,1.02vw,16px)}
+}
