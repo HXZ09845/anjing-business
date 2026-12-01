@@ -730,3 +730,24 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .self-page-art{display:block;width:100%;height:100%;object-fit:cover}
 .self-page-label{position:absolute;left:6%;bottom:5%;font:650 clamp(13px,1.25vw,21px)/1.2 ui-rounded,"PingFang SC",system-ui,sans-serif;color:#393a32}
 @media(max-width:600px){.self-site-card{min-height:0;aspect-ratio:2}.self-page-art{position:absolute;inset:0}.self-page-label{font-size:19px}}
+
+/* Draw directly on the existing paper; no inset paper panel. */
+.service-story.self-view{padding:14px 30px}
+.self-intro-sheet{display:grid;grid-template-rows:minmax(0,1fr) clamp(100px,18svh,160px);gap:12px;width:100%;height:100%;aspect-ratio:auto}
+.self-art-frame{position:relative;aspect-ratio:2.05;width:min(100%,calc((92svh - 210px)*2.05));justify-self:center;align-self:center;overflow:hidden}
+.self-detail-art{width:100%;height:auto;mix-blend-mode:normal;mask-image:none}
+.self-site-links{position:static;inset:auto;width:min(100%,1120px);height:100%;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.self-site-card{background:transparent;mix-blend-mode:multiply}
+.self-site-card:hover,.self-site-card:focus-visible{background:transparent}
+.self-site-slot{border:1px solid #b7a78755;border-radius:14px;background:transparent}
+@media(max-width:600px){
+ .service-story.self-view{padding:18px 22px;overflow:auto}
+ .self-intro-sheet{display:flex;height:auto;gap:16px}
+ .self-art-frame{width:100%;aspect-ratio:2.05;flex:none}
+ .self-site-links{height:auto;grid-template-columns:1fr;gap:12px}
+ .self-site-card,.self-site-slot{min-height:0;aspect-ratio:2}
+}
+@media(min-width:601px){
+ .self-art-frame{width:min(100%,calc((92svh - 168px)*2.05))}
+ .self-site-links{width:min(100%,clamp(636px,calc(108svh + 36px),996px))}
+}
