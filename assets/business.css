@@ -461,3 +461,24 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .domain-legend .skill-tag{font-size:14px;padding:3px 8px}
 .team-tags{row-gap:5px}
 @media(min-width:601px){.team-member-copy .team-tags{max-width:100%}}
+
+/* Counts are derived from member tags, never subjective ability scores. */
+.team-radar svg{display:block;width:100%;height:auto;overflow:visible}
+.radar-label{font:15px "Kaiti SC","STKaiti","KaiTi",serif}
+.radar-scale{font:11px ui-monospace,monospace;fill:#968975}
+.radar-caption{text-align:center;font-size:13px;color:#8c7b60;margin:0;line-height:1.5}
+@media(min-width:601px){
+ .service-story.team-view{display:grid;grid-template-columns:minmax(240px,31%) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px 24px;align-items:center}
+ .team-view .story-header{grid-column:1/-1}
+ .team-view .capability-overview{align-self:center;min-width:0}
+ .team-view .team-roster{align-self:center;gap:0 24px}
+ .team-view .team-member{grid-template-columns:48px minmax(0,1fr);gap:10px;padding:12px 0}
+ .team-view .team-avatar{width:48px;height:48px}
+ .team-view .team-member h2{font-size:20px}
+ .team-view .team-member p{font-size:14px;line-height:1.6}
+ .team-view .team-tags{gap:4px}
+ .team-view .skill-tag{padding:1px 5px;font-size:13px}
+ .team-view .team-member-copy{gap:4px 8px}
+}
+@media(min-width:601px) and (max-width:1000px){.team-view .team-roster{grid-template-columns:1fr}.team-view .team-member:nth-last-child(2){border-bottom:0}}
+@media(max-width:600px){.team-view .capability-overview{width:100%;max-width:360px;margin:auto}.radar-label{font-size:16px}.team-view{gap:18px}}
