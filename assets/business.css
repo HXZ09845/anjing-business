@@ -490,7 +490,7 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
  .service-story.team-view{grid-template-columns:minmax(300px,32%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .team-view .story-header{align-self:start}
  .team-view .capability-overview{width:100%;max-width:540px;justify-self:center}
- .team-view .team-roster{height:100%;grid-template-rows:repeat(4,minmax(min-content,1fr));align-content:stretch;column-gap:26px}
+ .team-view .team-roster{height:100%;grid-template-rows:repeat(5,minmax(min-content,1fr));align-content:stretch;column-gap:26px}
  .team-view .team-member{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;align-items:center}
  .team-view .team-avatar{width:64px;height:64px;margin:0}
  .team-view .team-member h2{font-size:24px}
@@ -645,3 +645,5 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 @media(min-width:601px){
  .stage .hand.profile-hand[data-card-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));width:min(78vw,980px);gap:24px}
 }
+
+.tone-media{--ink:#917043;--wash:#efe6d8}
