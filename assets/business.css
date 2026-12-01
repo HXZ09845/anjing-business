@@ -553,12 +553,13 @@ body > .water {position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 }
 .career-diagram-wrap {width:100%}
 .career-trend-svg {display:block;width:100%;height:auto;overflow:visible}
-.diagram-kicker {font:400 13px "Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.06em}
-.diagram-old-title {font:400 17px "Kaiti SC","STKaiti","KaiTi",serif;fill:#6e6353}
-.diagram-main-title {font:400 18px "Kaiti SC","STKaiti","KaiTi",serif}
-.diagram-sub {font:400 12px "Kaiti SC","STKaiti","KaiTi",serif;fill:#857763}
-.diagram-pill {font:400 14px "Kaiti SC","STKaiti","KaiTi",serif}
-.diagram-base {font:400 13px "Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.02em}
+.diagram-kicker {font:400 12.5px "Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.05em}
+.diagram-old-title {font:400 16px "Kaiti SC","STKaiti","KaiTi",serif;fill:#6e6353}
+.diagram-main-title {font:400 17px "Kaiti SC","STKaiti","KaiTi",serif}
+.diagram-sub {font:400 11.5px "Kaiti SC","STKaiti","KaiTi",serif;fill:#857763}
+.diagram-pill {font:400 13.5px "Kaiti SC","STKaiti","KaiTi",serif}
+.diagram-gate-hint {font:400 11.5px "Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.02em}
+.diagram-gate-item {font:400 13.5px "Kaiti SC","STKaiti","KaiTi",serif}
 .diagram-service-note {font:400 13.5px "Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.03em}
 .career-trend-list {
  list-style:none;margin:0;padding:16px 0 0;border-top:1px dashed #b7a78766;
